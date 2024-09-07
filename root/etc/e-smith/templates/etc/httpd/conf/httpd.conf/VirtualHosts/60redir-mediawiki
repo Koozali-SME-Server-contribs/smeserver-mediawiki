@@ -1,0 +1,19 @@
+{
+
+    if ($port eq "80")
+    {
+        my $mwsec = $mediawiki{'HTTPS'} || "off";
+        if ($mwsec eq "off")
+	       {
+                  $OUT = '    #';
+              }
+        else
+             {
+                  $OUT = '    RewriteRule ^/wiki(/.*|$)    https://%{HTTP_HOST}/wiki$1 [L,R]';
+             }
+    }    
+    else
+    {
+        $OUT = '    #';
+    }
+}

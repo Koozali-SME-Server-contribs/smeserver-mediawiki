@@ -1,0 +1,22 @@
+#! /usr/bin/perl -w
+
+use esmith::Build::CreateLinks qw(:all);
+# our event specific for updating with yum without reboot
+$event = "smeserver-mediawiki-update";
+foreach my $file (qw(
+                /etc/systemd/system-preset/49-koozali.preset
+                /etc/httpd/conf/httpd.conf
+))
+{
+    templates2events( $file, $event );
+}
+#action needed in case we have a systemd unit
+event_link('systemd-default', $event, '10');
+event_link('systemd-reload', $event, '50');
+#services we need to restart
+safe_symlink('restart',"root/etc/e-smith/events/$event/services2adjust/httpd-e-smith");
+
+use esmith::Build::Backup qw(:all);
+backup_includes("smeserver-mediawiki", qw(
+/opt/mediawiki
+));
