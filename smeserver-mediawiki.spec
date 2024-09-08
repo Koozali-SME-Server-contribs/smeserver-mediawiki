@@ -4,7 +4,7 @@
 
 %define name smeserver-mediawiki
 %define version 1.39.4
-%define release 2
+%define release 3
 
 Summary:       Mediawiki Web Application for SME Server 10.x based on Mediawiki 1.39.0
 Name:          %{name}
@@ -20,10 +20,10 @@ Source:        %{name}-%{version}.tar.xz
 URL:           http://mediawiki.org/
 BuildRoot:     /var/tmp/%{name}-%{version}-%{release}-buildroot
 BuildArch:     noarch
-Requires:      e-smith-base, e-smith-release >= 10
-Requires:      e-smith-apache >= 2.6.0-19
+Requires: smeserver-release >= 10
+Requires: smeserver-apache >= 2.6.0-19
 Requires:      smeserver-php >= 3.0.0-43
-BuildRequires: e-smith-devtools
+BuildRequires: smeserver-devtools
 
 %description
 This RPM is an addon for the SME Server v10
@@ -34,6 +34,9 @@ After installation open your webbrowser your local site
 http://your_e-smith-server_adress/wiki
 
 %changelog
+* Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 1.39.4-3.sme
+- Fix e-smith references in smeserver-mediawiki [SME: 12732]
+
 * Sat Sep 07 2024 cvs2git.sh aka Brian Read <brianr@koozali.org> 1.39.4-2.sme
 - Roll up patches and move to git repo [SME: 12338]
 
